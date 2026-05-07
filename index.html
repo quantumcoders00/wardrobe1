@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardrobe AI - Fashion Manager</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+    <!-- Background Elements for Premium Glassmorphism -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container glass-panel">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-gem"></i></div>
+                <span>Fashion</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="wardrobe">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Wardrobe</span>
+                </a>
+                <a href="#" class="nav-item" data-view="planner">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span>Planner</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="user-card">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6c5ce7&color=fff" alt="User"
+                        class="avatar">
+                    <div class="user-info">
+                        <h4>Fashionista</h4>
+                        <p>Free Plan</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <button class="btn-primary" id="btn-add-item-header"><i class="fa-solid fa-plus"></i> Add
+                        Item</button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div id="views-container">
+
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view-section active">
+                    <div class="dashboard-grid">
+
+                        <!-- Weather Widget -->
+                        <div class="glass-card weather-widget widget-glow">
+                            <div class="widget-header">
+                                <h3>Today's Forecast</h3>
+                                <button class="icon-btn small" id="refresh-weather"><i
+                                        class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div class="weather-content" id="weather-display">
+                                <div class="weather-loading">
+                                    <div class="spinner"></div>
+                                    <span>Fetching local weather...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="glass-card stats-widget">
+                            <h3>Wardrobe Insights</h3>
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-icon tops"><i class="fa-solid fa-shirt"></i></div>
+                                    <div class="stat-data">
+                                        <span class="stat-num" id="stat-tops">0</span>
+                                        <span class="stat-label">Tops</span>
+                                    </div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-icon bottoms"><i class="fa-solid fa-socks"></i></div>
+                                    <div class="stat-data">
+                                        <span class="stat-num" id="stat-bottoms">0</span>
+                                        <span class="stat-label">Bottoms</span>
+                                    </div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-icon outfits"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                    <div class="stat-data">
+                                        <span class="stat-num" id="stat-outfits">0</span>
+                                        <span class="stat-label">Outfits</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Outfit of the Day -->
+                        <div class="glass-card ootd-widget span-2">
+                            <div class="ootd-header">
+                                <div>
+                                    <h3>Outfit Suggestion</h3>
+                                    <p class="text-sub">Smart recommendation based on your weather and occasion.</p>
+                                </div>
+                                <div class="occasion-selector glass-select">
+                                    <select id="dashboard-occasion">
+                                        <option value="casual">Casual</option>
+                                        <option value="work">Work</option>
+                                        <option value="formal">Formal</option>
+                                        <option value="party">Party</option>
+                                        <option value="workout">Workout</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="ootd-content" id="ootd-display">
+                                <div class="placeholder-state">
+                                    <i class="fa-solid fa-sparkles placeholder-icon"></i>
+                                    <p>Select an occasion to generate a smart outfit!</p>
+                                    <button class="btn-secondary mt-3" id="btn-generate-ootd">Generate Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wardrobe View -->
+                <section id="view-wardrobe" class="view-section hidden">
+                    <div class="wardrobe-toolbar">
+                        <div class="filter-chips">
+                            <button class="chip active" data-category="all">All Items</button>
+                            <button class="chip" data-category="top">Tops</button>
+                            <button class="chip" data-category="bottom">Bottoms</button>
+                            <button class="chip" data-category="outerwear">Outerwear</button>
+                            <button class="chip" data-category="shoes">Shoes</button>
+                            <button class="chip" data-category="accessory">Accessories</button>
+                        </div>
+                    </div>
+
+                    <div class="wardrobe-grid" id="wardrobe-items-container">
+                        <!-- Wardrobe items will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Planner View -->
+                <section id="view-planner" class="view-section hidden">
+                    <div class="planner-layout">
+                        <!-- Left: Controls & Canvas -->
+                        <div class="planner-main">
+                            <div class="glass-card planner-controls mb-4">
+                                <div class="controls-header">
+                                    <h3>Smart Creator</h3>
+                                    <p class="text-sub">Let the app build a base outfit for you to tweak.</p>
+                                </div>
+                                <div class="controls-body">
+                                    <div class="form-group">
+                                        <label>Occasion</label>
+                                        <div class="glass-select">
+                                            <select id="planner-occasion">
+                                                <option value="casual">Casual</option>
+                                                <option value="work">Work</option>
+                                                <option value="formal">Formal</option>
+                                                <option value="party">Party</option>
+                                                <option value="workout">Workout</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Weather Style</label>
+                                        <div class="glass-select">
+                                            <select id="planner-weather">
+                                                <option value="hot">Hot (25°C+)</option>
+                                                <option value="mild">Mild (15-24°C)</option>
+                                                <option value="cold">Cold (<15°C)< /option>
+                                                <option value="rain">Rainy</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button class="btn-primary" id="btn-smart-create"><i
+                                            class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate</button>
+                                </div>
+                            </div>
+
+                            <div class="glass-card outfit-canvas">
+                                <div class="canvas-header">
+                                    <h3>Outfit Canvas</h3>
+                                    <button class="btn-success" id="btn-save-outfit"><i class="fa-solid fa-check"></i>
+                                        Save Outfit</button>
+                                </div>
+                                <p class="text-sub mb-3">Drag items from your wardrobe into the slots below.</p>
+                                <div class="canvas-area" id="outfit-canvas-area">
+                                    <div class="canvas-slot" data-slot="top">
+                                        <i class="fa-solid fa-shirt slot-icon"></i>
+                                        <span class="slot-label">Top</span>
+                                    </div>
+                                    <div class="canvas-slot" data-slot="bottom">
+                                        <i class="fa-solid fa-socks slot-icon"></i>
+                                        <span class="slot-label">Bottom</span>
+                                    </div>
+                                    <div class="canvas-slot" data-slot="outerwear">
+                                        <i class="fa-solid fa-user-tie slot-icon"></i>
+                                        <span class="slot-label">Outerwear</span>
+                                    </div>
+                                    <div class="canvas-slot" data-slot="shoes">
+                                        <i class="fa-solid fa-shoe-prints slot-icon"></i>
+                                        <span class="slot-label">Shoes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Selection Drawer -->
+                        <div class="planner-sidebar">
+                            <div class="glass-card h-100 drawer-card">
+                                <div class="drawer-header">
+                                    <h3>Your Wardrobe</h3>
+                                    <div class="glass-select small">
+                                        <select id="drawer-category-filter">
+                                            <option value="all">All</option>
+                                            <option value="top">Tops</option>
+                                            <option value="bottom">Bottoms</option>
+                                            <option value="outerwear">Outerwear</option>
+                                            <option value="shoes">Shoes</option>
+                                            <option value="accessory">Accessories</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="drawer-grid" id="drawer-items-container">
+                                    <!-- Items for selection -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Item -->
+    <div class="modal-overlay" id="add-item-modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Add New Item</h2>
+                <button class="icon-btn btn-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-item-form">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" class="glass-input" id="item-name" required placeholder="e.g. Navy Blue Blazer">
+                </div>
+                <div class="form-row">
+                    <div class="form-group w-50">
+                        <label>Category</label>
+                        <div class="glass-select">
+                            <select id="item-category" required>
+                                <option value="top">Top</option>
+                                <option value="bottom">Bottom</option>
+                                <option value="outerwear">Outerwear</option>
+                                <option value="shoes">Shoes</option>
+                                <option value="accessory">Accessory</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group w-50">
+                        <label>Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="item-color" value="#1e293b">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group w-50">
+                        <label>Weather Suitability</label>
+                        <div class="glass-select">
+                            <select id="item-weather" required>
+                                <option value="any">Any</option>
+                                <option value="hot">Hot</option>
+                                <option value="mild">Mild</option>
+                                <option value="cold">Cold</option>
+                                <option value="rain">Rainy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group w-50">
+                        <label>Occasion</label>
+                        <div class="glass-select">
+                            <select id="item-occasion" required>
+                                <option value="casual">Casual</option>
+                                <option value="work">Work</option>
+                                <option value="formal">Formal</option>
+                                <option value="party">Party</option>
+                                <option value="workout">Workout</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image URL (Optional)</label>
+                    <input type="url" class="glass-input" id="item-image" placeholder="https://example.com/image.jpg">
+                    <p class="text-sub mt-1">Leave blank to use a dynamic colored icon.</p>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-4">Save to Wardrobe</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+<script>
+    async function loadStats() {
+        const res = await fetch("http://localhost:5000/stats");
+        const data = await res.json();
+
+        console.log("Stats:", data);
+    }
+
+    async function getSuggestion() {
+        const res = await fetch("http://localhost:5000/suggest");
+        const data = await res.json();
+
+        console.log("Suggestion:", data);
+    }
+
+    loadStats();
+    getSuggestion();
+</script>
+
+</html>
